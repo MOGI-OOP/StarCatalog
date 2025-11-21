@@ -63,6 +63,22 @@ int ReadTxt()
 	return 0;
 }
 
+int SearchName()
+{
+	int result, ch;
+	char pName[32];
+
+	system("cls");
+	printf("\n\nCsillagnév keresés\n\n");
+	printf("Írjon be egy nevet: ");
+	result = InputStr(pName, 32);
+	ch = _getch();
+
+
+	return 0;
+}
+
+
 
 int main()
 {
@@ -70,18 +86,17 @@ int main()
 	int result, menuSelected = -1;
 
 	system("cls");
-
 	mainMenu.AddTitle("Program menü");
-
 	mainMenu.AddMenuItem("Adat törlés");
 	mainMenu.AddMenuItem("Adat megjelenítés");
-	mainMenu.AddMenuItem("txt fájl okvasás");
-	mainMenu.AddMenuItem("White on Black");
-	mainMenu.AddMenuItem("Blue on Yellow");
-	mainMenu.AddMenuItem("String bevitel");
+	mainMenu.AddMenuItem("TXT fájl olvasás");
+	mainMenu.AddMenuItem("Bináris fájl írása");
+	mainMenu.AddMenuItem("Bináris fájl olvasása");
+	mainMenu.AddMenuItem("Csillagnév keresés");
 	mainMenu.AddMenuItem("Kilépés", 0);
 
 	do {
+		SetColor(14, 1);
 		menuSelected = mainMenu.ShowMenu();
 		switch (menuSelected) {
 		case 1: csillagok.InitData();
@@ -92,14 +107,10 @@ int main()
 			break;
 		case 4: SetColor(1, 14);
 			break;
-		case 5: system("cls");
-			printf("\n\nString bevitel\n\n");
-			printf("Írjon be egy stringet: ");
-			result = InputStr(str, 32);
-			if (result > 0) printf("\nA beírt string: %s\n", str);
-			else printf("\nNem sikerült a beolvasás!\n");
-			ch = _getch();
-			break;
+		case 5:	break;
+		case 6: SearchName();
+				break;
+
 		}
 
 	} while (menuSelected != 0);
